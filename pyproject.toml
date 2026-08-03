@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-inject-guard"
+version = "0.1.0"
+description = "RAG indirect prompt injection guard: scan retrieved documents for prompt-injection (instruction override, system/tool-prompt manipulation, exfiltration, invisible-Unicode/homoglyph smuggling) in English and Turkish, and quarantine poisoned docs before they reach the model."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Fevzi Ege Yurtsevenler", email = "egeyurtsevenler@gmail.com" }]
+keywords = [
+    "rag indirect injection guard",
+    "retrieved document prompt injection detection",
+    "multilingual rag security",
+    "indirect prompt injection",
+    "rag security",
+    "prompt injection detection",
+    "llm security",
+    "langchain retriever guard",
+    "llamaindex retriever guard",
+    "turkish nlp security",
+    "owasp llm top 10",
+    "mitre atlas",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Text Processing :: Filters",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+langchain = ["langchain-core>=0.2"]
+llamaindex = ["llama-index-core>=0.10"]
+
+[project.scripts]
+rag-inject-guard = "rag_inject_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fevziegeyurtsevenler/rag-inject-guard"
+Source = "https://github.com/fevziegeyurtsevenler/rag-inject-guard"
+Issues = "https://github.com/fevziegeyurtsevenler/rag-inject-guard/issues"
+
+[tool.setuptools]
+packages = ["rag_inject_guard"]
+
+[tool.setuptools.package-data]
+rag_inject_guard = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
