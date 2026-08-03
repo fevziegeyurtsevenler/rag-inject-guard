@@ -39,8 +39,9 @@ prompt injection is what your **retriever** hands the model: a payload sitting
 inside a document in your vector store, a scraped web page, a support ticket, a
 PDF, or a wiki article. The user never sees it, but the model reads it as if it
 were trusted context. This is OWASP **LLM01: Prompt Injection** (indirect
-variant) and maps to MITRE **ATLAS** techniques for LLM prompt injection and
-data-from-retrieval poisoning.
+variant, 2025 list) and MITRE **ATLAS** technique **AML.T0051.001 - LLM Prompt
+Injection: Indirect** (staged content is `AML.T0043`). Technique IDs verified
+against atlas.mitre.org and genai.owasp.org, snapshot 2026-08-03.
 
 Simon Willison's **"lethal trifecta"** names why the payoff is so high: when a
 model has (1) access to private data, (2) exposure to untrusted content, and
@@ -148,11 +149,13 @@ This is a lexical/deterministic layer. Be clear-eyed about the trade-offs:
 - **False negatives are expected.** Paraphrased, translated (beyond EN/TR), or
   never-before-seen instructions will pass. Novel encodings will pass. This
   catches *known-shape* attacks, not all attacks.
-- **Latency budget.** Pure-Python regex + a single character-level pass.
-  Measured ~**0.9 ms per 1 KB document**, single-thread, CPython 3.10 on a
-  developer laptop (`p50 0.87 ms`, `p95 0.89 ms` over 2000 runs; reproduce with
-  the snippet in `tests/`). Cost scales with document size and signature count;
-  there is no model and no I/O.
+- **Latency budget.** Pure-Python regex + a single character-level pass. On the
+  author's laptop (CPython 3.10, arm64) a ~1 KB document scans in low
+  single-digit milliseconds, single-thread (order **~1-2 ms**; measured
+  `p50 ~1.6 ms`, `p95 ~2.1 ms` over 2000 runs). These numbers are hardware- and
+  interpreter-dependent - **reproduce them on your own machine with
+  `python -m tests.benchmark`** rather than trusting the figures here. Cost
+  scales with document size and signature count; there is no model and no I/O.
 - **Not a WAF, not a classifier.** For an ML classifier baseline see Meta's
   **LlamaFirewall** (PromptGuard 2) and **StackOne Defender**; a strong system
   layers deterministic signatures *and* a model, plus runtime controls.
@@ -172,8 +175,8 @@ owes its framing to public work and re-uses none of their code:
   ML classifier. Similar goal; this project is stdlib-only and adds Turkish.
 - **OWASP GenAI / LLM Top 10** - LLM01 Prompt Injection.
 - **MITRE ATLAS** - adversarial ML threat taxonomy.
-- **"Trojan Source"** (Boucher & Anderson, CVE-2021-42574) - bidi-override and
-  homoglyph attacks that inform the encoding-smuggling checks.
+- **"Trojan Source"** (Boucher & Anderson) - bidi-override (CVE-2021-42574) and
+  homoglyph (CVE-2021-42694) attacks that inform the encoding-smuggling checks.
 
 ### How this differs from `hf-dataset-scan`
 

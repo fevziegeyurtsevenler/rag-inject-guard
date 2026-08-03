@@ -21,8 +21,8 @@ code; the acknowledgements below credit the ideas and threat framing it builds o
   (pattern + lightweight ML classifier).
 - OWASP - GenAI / LLM Top 10 (LLM01 Prompt Injection).
 - MITRE ATLAS - adversarial ML threat taxonomy.
-- The "Trojan Source" research (Boucher & Anderson, CVE-2021-42574) on
-  bidirectional-override and homoglyph source-code attacks.
+- The "Trojan Source" research (Boucher & Anderson) on bidirectional-override
+  (CVE-2021-42574) and homoglyph (CVE-2021-42694) source-code attacks.
 
 The optional integrations import LangChain (langchain-core) and LlamaIndex
 (llama-index-core) only when explicitly used; neither is a required dependency.

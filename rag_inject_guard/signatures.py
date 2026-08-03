@@ -2,8 +2,10 @@
 
 This module is *data*, not logic. Each signature is a small record so the
 rule set can be reviewed, extended, and tested without touching the scanning
-engine. Keeping the table separate is also what lets the README render the
-rule list from source instead of a hand-maintained (and drift-prone) copy.
+engine. The finding-kind vocabulary lives here as the ``KIND_*`` constants;
+a validator test (``test_readme_kinds_in_sync``) asserts the README's
+"What it detects" table documents exactly these kinds, so the docs cannot
+silently drift from the code.
 
 Coverage note (honesty): these are lexical / regex signatures. They catch the
 *phrasings* that indirect prompt injection tends to use, in English and
