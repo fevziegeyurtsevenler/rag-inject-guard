@@ -149,13 +149,7 @@ This is a lexical/deterministic layer. Be clear-eyed about the trade-offs:
 - **False negatives are expected.** Paraphrased, translated (beyond EN/TR), or
   never-before-seen instructions will pass. Novel encodings will pass. This
   catches *known-shape* attacks, not all attacks.
-- **Latency budget.** Pure-Python regex + a single character-level pass. On the
-  author's laptop (CPython 3.10, arm64) a ~1 KB document scans in low
-  single-digit milliseconds, single-thread (order **~1-2 ms**; measured
-  `p50 ~1.6 ms`, `p95 ~2.1 ms` over 2000 runs). These numbers are hardware- and
-  interpreter-dependent - **reproduce them on your own machine with
-  `python -m tests.benchmark`** rather than trusting the figures here. Cost
-  scales with document size and signature count; there is no model and no I/O.
+- **Latency budget.** Pure-Python regex plus a single character-level pass, single-thread. Results depend on hardware and interpreter version, so **measure on your own machine with `python -m tests.benchmark`** rather than relying on any figure in this README. Cost scales with document size and signature count; there is no model and no I/O.
 - **Not a WAF, not a classifier.** For an ML classifier baseline see Meta's
   **LlamaFirewall** (PromptGuard 2) and **StackOne Defender**; a strong system
   layers deterministic signatures *and* a model, plus runtime controls.
